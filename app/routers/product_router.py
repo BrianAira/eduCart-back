@@ -16,6 +16,7 @@ router=APIRouter(prefix="/products", tags=["Products"])
 
 @router.get("/", response_model=List[ProductRead])
 def list_products(session: Session = Depends(get_session)):
+    
     service = ProductService(session)
     return service.get_all_products()
 
@@ -49,8 +50,3 @@ def update_product(
 def delete_product(product_id: int, session: Session = Depends(get_session)):
     service = ProductService(session)
     return service.delete_product(product_id)
-
-# {
-#   "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJicmlhbiIsImV4cCI6MTc2Mjg3NTI5Nn0.LFnnRDxi1SPWrQRJKB7Qp4sgvefvCWKl2KXXoENmmEk",
-#   "token_type": "bearer"
-# }

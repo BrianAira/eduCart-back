@@ -1,6 +1,7 @@
 
 
-from sqlmodel import Field, SQLModel
+from typing import List
+from sqlmodel import Field, Relationship, SQLModel
 
 
 class Cart(SQLModel, table=True):
@@ -8,4 +9,4 @@ class Cart(SQLModel, table=True):
     
     user_id:int=Field(foreign_key="user.id")
     
-    # carts: 
+    # items:List["CartItem"]=Relationship(back_populates="cart")

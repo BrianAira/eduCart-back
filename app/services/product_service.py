@@ -1,5 +1,6 @@
 
 # from typing import List, Optional
+from typing import Optional
 from fastapi import HTTPException, status
 from sqlmodel import Session
 # from app.domain.interfaces.product_repository_port import IProductRepository
@@ -24,12 +25,9 @@ class ProductService:
         product = Product(**product_data.dict())
         return self.repo.create(product)
         
-    def get_all_products(self) -> list[Product]:
-        products = self.repo.get_all()
-        if not products:
-            # No es un error crítico, pero informativo
-            return []
-        return products
+    def get_all_products(self, category=None, max_price=None, sort=None):
+        return self.repo.get_filtered(category, max_price, sort)
+
     
     def get_product_by_id(self, product_id: int) -> Product:
         product = self.repo.get_by_id(product_id)

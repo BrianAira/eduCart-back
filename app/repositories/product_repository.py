@@ -45,3 +45,22 @@ class ProductRepository:
         self.session.commit()
         return True
     
+    def get_filtered(
+        self,
+        category: Optional[str] = None,
+        max_price: Optional[float] = None,
+        sort: Optional[str] = None,
+    ) -> List[Product]:
+        query = select(Product)
+        if category:
+            query = query.where(Product.category == category)
+        if max_price:
+            query = query.where(Product.price <= max_price)
+        if sort == "price-asc":
+            query = query.order_by(Product.price.asc())
+        elif sort == "price-desc":
+            query = query.order_by(Product.price.desc())
+        elif sort == "name":
+            query = query.order_by(Product.title.asc())
+
+        return self.session.exec(query).all()

@@ -1,16 +1,12 @@
 
-from typing import Optional
+from typing import Optional, Tuple
 
 from fastapi import HTTPException, status
 from sqlmodel import Session
-# from app.domain.interfaces.user_repository_port import IUserRepository
 from app.models.user import User
 from app.schemas.user import UserCreate, UserLogin
 from app.security.auth_utils import create_access_token, hash_password, verify_password
 
-# from passlib.context import CryptContext
-
-# from app.repositories.user_repository_port import UserRepository
 from app.schemas.user import UserRead
 from app.repositories.user_repository import UserRepository
 
@@ -33,7 +29,7 @@ class UserService:
         new_user=User(username=user_data.username, password_hash=hashed)
         return self.repo.create_user(new_user)
     
-    def authenticate_user(self, credentials:UserLogin)->Optional[UserRead]:
+    def authenticate_user(self, credentials:UserLogin)->Tuple[str,User]:
         user=self.repo.get_by_username(credentials.username)
         if not user or not verify_password(credentials.password, user.password_hash):
             raise HTTPException(
@@ -41,7 +37,7 @@ class UserService:
                 detail="Credenciales inválidas."
             )
         token=create_access_token({"sub":user.username})
-        return token 
+        return token, user
     
     def get_all_users(self) -> list[UserRead]:
         users = self.repo.get_all()
